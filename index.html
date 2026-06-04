@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Level Up Guide</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Georgia, serif;
+  background: #f5f5f0;
+  color: #111;
+}
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 99;
+  background: #111;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 12px 20px;
+}
+nav a {
+  color: #c8f135; font-size: 12px;
+  text-decoration: none; font-family: sans-serif;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  border: 1px solid #c8f135;
+  padding: 4px 14px; border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+nav a:hover { background: #c8f135; color: #111; }
+
+/* HERO */
+#hero {
+  background: #d6eaf8;
+  padding: 80px 24px 60px;
+  text-align: center;
+}
+.eyebrow {
+  font-family: sans-serif; font-size: 11px;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  background: #111; color: #c8f135;
+  display: inline-block; padding: 4px 14px;
+  border-radius: 999px; margin-bottom: 20px;
+}
+.hero-title {
+  font-size: clamp(56px, 15vw, 110px);
+  line-height: 0.95; letter-spacing: -0.02em;
+  font-style: italic;
+}
+.hero-title span {
+  background: #f5c842; font-style: normal;
+  padding: 0 6px;
+}
+.hero-sub {
+  margin-top: 20px; font-size: 15px;
+  line-height: 1.7; color: #444;
+  max-width: 380px; margin-left: auto; margin-right: auto;
+  font-family: sans-serif;
+}
+.hero-btn {
+  display: inline-block; margin-top: 28px;
+  background: #111; color: #c8f135;
+  font-family: sans-serif; font-size: 13px;
+  font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  padding: 13px 32px; border-radius: 999px;
+  box-shadow: 4px 4px 0 #c8f135;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.hero-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #c8f135; }
+
+/* TICKER */
+.ticker-wrap {
+  overflow: hidden;
+  background: #c8f135;
+  border-top: 2px solid #111;
+  border-bottom: 2px solid #111;
+  padding: 10px 0;
+}
+.ticker {
+  display: flex; gap: 48px;
+  white-space: nowrap;
+  animation: tick 18s linear infinite;
+}
+.ticker span {
+  font-family: sans-serif; font-size: 13px;
+  font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: #111;
+}
+@keyframes tick {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* SECTIONS */
+.sec {
+  padding: 64px 24px;
+  max-width: 680px; margin: 0 auto;
+}
+.sec-full { max-width: 100%; padding: 64px 24px; }
+.sec-inner { max-width: 680px; margin: 0 auto; }
+
+.tag {
+  font-family: sans-serif; font-size: 11px;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: #888; margin-bottom: 8px;
+}
+.sec-title {
+  font-size: clamp(38px, 8vw, 64px);
+  line-height: 1; letter-spacing: -0.01em;
+}
+.sec-title em {
+  background: #f5c842; font-style: italic;
+  padding: 0 4px;
+}
+.sec-body {
+  font-family: sans-serif; font-size: 14px;
+  line-height: 1.75; color: #555;
+  margin-top: 14px; max-width: 440px;
+}
+
+/* CARDS GRID */
+.grid-2 {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-top: 28px;
+}
+@media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.card {
+  background: #e8e8e4; border-radius: 14px;
+  padding: 20px 18px; cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #111;
+  box-shadow: 4px 5px 0 #111;
+}
+.card-emoji { font-size: 28px; margin-bottom: 8px; }
+.card-label {
+  font-family: sans-serif; font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.1em; color: #888;
+}
+.card-title {
+  font-size: 17px; font-weight: 700; margin: 4px 0 8px;
+}
+.card-body {
+  font-family: sans-serif; font-size: 12px;
+  line-height: 1.6; color: #555;
+}
+
+/* AURA LIST */
+.aura-list { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.aura-item {
+  background: #fff; border-radius: 14px;
+  padding: 18px 20px; display: flex;
+  gap: 14px; align-items: flex-start;
+  border: 2px solid transparent; cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+.aura-item:hover {
+  border-color: #111; transform: translateX(6px);
+  box-shadow: -4px 4px 0 #c8f135;
+}
+.aura-num {
+  font-size: 36px; line-height: 1;
+  color: #c8f135; -webkit-text-stroke: 1.5px #111;
+  font-weight: 900; flex-shrink: 0;
+  font-family: sans-serif;
+}
+.aura-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.aura-body { font-family: sans-serif; font-size: 13px; color: #555; line-height: 1.6; }
+.pill {
+  display: inline-block; margin-top: 6px;
+  background: #f5c842; color: #111;
+  font-family: sans-serif; font-size: 10px;
+  font-weight: 700; padding: 2px 10px;
+  border-radius: 999px; letter-spacing: 0.05em;
+}
+
+/* FORMULA — dark */
+.sec-dark { background: #111; }
+.sec-dark .tag { color: #555; }
+.sec-dark .sec-body { color: #888; }
+.sec-dark .sec-title em { background: #c8f135; font-style: italic; }
+.formula-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-top: 28px;
+}
+@media (max-width: 480px) { .formula-grid { grid-template-columns: 1fr; } }
+.fcard {
+  background: #1a1a1a; border-radius: 14px;
+  padding: 22px 18px; border: 2px solid #333;
+  cursor: pointer; color: #f5f5f0;
+  transition: border-color 0.18s, transform 0.18s;
+}
+.fcard:hover { border-color: #c8f135; transform: translateY(-4px); }
+.fcard-icon { font-size: 28px; margin-bottom: 12px; }
+.fcard-title { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.fcard-body { font-family: sans-serif; font-size: 12px; color: #777; line-height: 1.65; }
+.fcard-pill {
+  display: inline-block; margin-top: 12px;
+  background: #c8f135; color: #111;
+  font-family: sans-serif; font-size: 10px;
+  font-weight: 700; padding: 2px 10px; border-radius: 999px;
+}
+
+/* NOTE CARD */
+.note {
+  background: #fff; border: 2px solid #e0e0db;
+  border-radius: 14px; padding: 18px 20px;
+  margin-top: 28px; font-family: sans-serif; font-size: 13px;
+}
+.note-title {
+  background: #f5c842; display: inline-block;
+  font-weight: 700; padding: 1px 8px;
+  border-radius: 4px; margin-bottom: 10px;
+}
+.note-row { display: flex; gap: 8px; align-items: flex-start; margin-top: 6px; }
+.dot-y { width: 12px; height: 12px; background: #f5c842; border-radius: 50%; margin-top: 3px; flex-shrink: 0; }
+
+.note-dark { background: #1a1a1a; border-color: #333; color: #fff; }
+
+/* SERVE */
+.sec-lime { background: #c8f135; }
+.sec-lime .sec-title em { background: #111; color: #c8f135; }
+.serve-list {
+  margin-top: 28px; border: 2px solid #111;
+  border-radius: 16px; overflow: hidden;
+}
+.serve-item {
+  display: flex; gap: 18px; padding: 20px 22px;
+  border-bottom: 2px solid #111;
+  background: #fff; cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+}
+.serve-item:last-child { border-bottom: none; }
+.serve-item:hover { background: #111; color: #c8f135; }
+.serve-item:hover .serve-body { color: #aaa; }
+.serve-num {
+  font-size: 38px; line-height: 1; font-weight: 900;
+  color: transparent; -webkit-text-stroke: 1.5px #111;
+  font-family: sans-serif; flex-shrink: 0;
+}
+.serve-item:hover .serve-num { -webkit-text-stroke-color: #c8f135; }
+.serve-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+.serve-body { font-family: sans-serif; font-size: 13px; color: #555; line-height: 1.65; }
+
+/* CONGRATS */
+#congrats {
+  background: #111; color: #f5f5f0;
+  text-align: center; padding: 80px 24px;
+}
+.c-title {
+  font-size: clamp(52px, 13vw, 100px);
+  line-height: 1; letter-spacing: -0.02em;
+  color: #c8f135; font-style: italic;
+}
+.c-sub {
+  font-family: sans-serif; font-size: 14px;
+  color: #777; margin-top: 14px; line-height: 1.7;
+  max-width: 340px; margin-left: auto; margin-right: auto;
+}
+.c-btn {
+  display: inline-block; margin-top: 28px;
+  background: #c8f135; color: #111;
+  font-family: sans-serif; font-size: 13px;
+  font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; text-decoration: none;
+  padding: 13px 32px; border-radius: 999px;
+}
+
+/* MODAL */
+.overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55); z-index: 200;
+  align-items: center; justify-content: center;
+  padding: 20px;
+}
+.overlay.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 18px;
+  padding: 32px 28px; max-width: 380px; width: 100%;
+  position: relative;
+}
+.modal-x {
+  position: absolute; top: 14px; right: 18px;
+  background: none; border: none; font-size: 20px;
+  cursor: pointer; color: #111; line-height: 1;
+}
+.modal-em { font-size: 40px; margin-bottom: 12px; }
+.modal-ttl { font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+.modal-txt { font-family: sans-serif; font-size: 14px; line-height: 1.75; color: #444; }
+.modal-pill {
+  display: inline-block; margin-top: 16px;
+  background: #f5c842; color: #111;
+  font-family: sans-serif; font-size: 11px;
+  font-weight: 700; padding: 4px 14px; border-radius: 999px;
+}
+</style>
+</head>
+<body>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-em" id="mEm"></div>
+    <div class="modal-ttl" id="mTtl"></div>
+    <div class="modal-txt" id="mTxt"></div>
+    <span class="modal-pill" id="mPill"></span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero">home</a>
+  <a href="#damage">assess damage</a>
+  <a href="#aura">aura cleanse</a>
+  <a href="#formula">the formula</a>
+  <a href="#serve">start serving</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="eyebrow">your self improvement guide</div>
+  <h1 class="hero-title">level<br><span>up</span><br>guide</h1>
+  <p class="hero-sub">bukan soal sempurna. ini soal jadi versi terbaik dirimu — satu langkah kecil setiap hari.</p>
+  <a href="#damage" class="hero-btn">mulai perjalananmu →</a>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span>YOU ARE THE MAIN CHARACTER</span><span>✦</span>
+    <span>PROGRESS OVER PERFECTION</span><span>✦</span>
+    <span>YOU BELONG IN THE ROOM</span><span>✦</span>
+    <span>CONSISTENCY IS KEY</span><span>✦</span>
+    <span>YOUR GROWTH IS VALID</span><span>✦</span>
+    <span>YOU ARE THE MAIN CHARACTER</span><span>✦</span>
+    <span>PROGRESS OVER PERFECTION</span><span>✦</span>
+    <span>YOU BELONG IN THE ROOM</span><span>✦</span>
+    <span>CONSISTENCY IS KEY</span><span>✦</span>
+    <span>YOUR GROWTH IS VALID</span><span>✦</span>
+  </div>
+</div>
+
+<!-- ASSESS DAMAGE -->
+<section id="damage" class="sec">
+  <p class="tag">langkah 01</p>
+  <h2 class="sec-title">assess the <em>damage</em></h2>
+  <p class="sec-body">sebelum glow up, kita harus jujur dulu. klik kartu untuk lihat solusinya.</p>
+
+  <div class="grid-2">
+    <div class="card" onclick="show('😵‍💫','Overthinking Era','Pikiranmu terlalu banyak bekerja sampai lupa bertindak. Coba rule of 5 seconds: hitung 5-4-3-2-1 lalu langsung action sebelum otak membuat alasan.','anti-paralisis')">
+      <div class="card-emoji">😵‍💫</div>
+      <div class="card-label">masalah 01</div>
+      <div class="card-title">Overthinking Era</div>
+      <div class="card-body">terlalu banyak pikir, kurang action. klik untuk solusi.</div>
+    </div>
+    <div class="card" onclick="show('😴','Procrastination Mode','Menunda biasanya bukan malas — itu rasa takut gagal yang menyamar. Mulai dengan 2-minute rule: kalau butuh kurang dari 2 menit, lakukan sekarang juga.','anti-tunda')">
+      <div class="card-emoji">😴</div>
+      <div class="card-label">masalah 02</div>
+      <div class="card-title">Procrastination Mode</div>
+      <div class="card-body">niat ada, eksekusi nihil. klik untuk solusi.</div>
+    </div>
+    <div class="card" onclick="show('🪞','Low Self-Worth','Tulis 3 hal yang kamu lakukan dengan baik hari ini — setiap hari. Otak akan mulai percaya apa yang sering ia lihat. Kamu lebih capable dari yang kamu kira.','bangun kepercayaan')">
+      <div class="card-emoji">🪞</div>
+      <div class="card-label">masalah 03</div>
+      <div class="card-title">Low Self-Worth</div>
+      <div class="card-body">ragu sama diri sendiri. klik untuk solusi.</div>
+    </div>
+    <div class="card" onclick="show('🔄','Comparison Trap','Kamu tidak tahu perjuangan di balik highlight reel orang lain. Fokus ke timeline-mu sendiri. Progress-mu tidak perlu dibandingkan dengan siapapun.','stay in your lane')">
+      <div class="card-emoji">🔄</div>
+      <div class="card-label">masalah 04</div>
+      <div class="card-title">Comparison Trap</div>
+      <div class="card-body">selalu ngebandingin diri. klik untuk solusi.</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-title">affirmasi</div>
+    <p style="color:#555;">kamu tidak rusak. kamu cuma lagi dalam proses. dan proses itu sudah cukup.</p>
+  </div>
+</section>
+
+<!-- AURA CLEANSE -->
+<section id="aura" class="sec-full" style="background:#d6eaf8; padding:64px 24px;">
+  <div class="sec-inner">
+    <p class="tag">langkah 02</p>
+    <h2 class="sec-title">cleanse the <em>aura</em></h2>
+    <p class="sec-body">lepas hal-hal yang sudah tidak serve you. klik setiap item untuk detail.</p>
+
+    <div class="aura-list">
+      <div class="aura-item" onclick="show('🧹','Digital Detox','Unfollow akun yang bikin kamu ngerasa tidak cukup. Ganti dengan konten yang menginspirasi. Apa yang kamu konsumsi setiap hari membentuk siapa kamu.','cleanse feed-mu')">
+        <div class="aura-num">01</div>
+        <div>
+          <div class="aura-title">Digital Detox</div>
+          <div class="aura-body">bersihkan feed dari hal yang toxic.</div>
+          <span class="pill">klik untuk detail →</span>
+        </div>
+      </div>
+      <div class="aura-item" onclick="show('🤝','Relationship Audit','Lihat lingkaran pertemananmu. Kamu tidak harus cut off semua orang, tapi kamu berhak memberi energimu ke mereka yang worth it dan mendukung pertumbuhanmu.','people cleanse')">
+        <div class="aura-num">02</div>
+        <div>
+          <div class="aura-title">Relationship Audit</div>
+          <div class="aura-body">siapa yang menambah energimu? siapa yang selalu drain kamu?</div>
+          <span class="pill">klik untuk detail →</span>
+        </div>
+      </div>
+      <div class="aura-item" onclick="show('💭','Thought Detox','Inner critic-mu bukan suaramu — itu akumulasi kritik orang lain. Challenge pikiran negatif: apakah ini fakta atau asumsi? Ganti dengan narasi yang lebih adil untuk dirimu.','mind cleanse')">
+        <div class="aura-num">03</div>
+        <div>
+          <div class="aura-title">Thought Detox</div>
+          <div class="aura-body">ganti self-talk yang toxic dengan narasi yang lebih adil.</div>
+          <span class="pill">klik untuk detail →</span>
+        </div>
+      </div>
+      <div class="aura-item" onclick="show('🗂️','Environment Reset','Spend 20 menit beresin satu sudut hari ini. Lingkungan yang rapi memberi otakmu sinyal bahwa kamu in control. Space kamu = mental state kamu.','space cleanse')">
+        <div class="aura-num">04</div>
+        <div>
+          <div class="aura-title">Environment Reset</div>
+          <div class="aura-body">beresin space = beresin pikiran.</div>
+          <span class="pill">klik untuk detail →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- THE FORMULA -->
+<section id="formula" class="sec-full sec-dark" style="padding:64px 24px;">
+  <div class="sec-inner">
+    <p class="tag">langkah 03</p>
+    <h2 class="sec-title" style="color:#f5f5f0;">find your <em>formula</em></h2>
+    <p class="sec-body">temukan apa yang works for you. klik kartu untuk explore.</p>
+
+    <div class="formula-grid">
+      <div class="fcard" onclick="show('🧠','Mental Fitness','Otakmu adalah otot. Latih dengan membaca 10 halaman per hari, journaling 5 menit, dan belajar hal baru setiap minggu. Konsistensi kecil mengalahkan intensitas sekali-sekali.','train your mind')">
+        <div class="fcard-icon">🧠</div>
+        <div class="fcard-title">Mental Fitness</div>
+        <div class="fcard-body">latih pikiranmu seperti kamu latih tubuhmu.</div>
+        <span class="fcard-pill">explore →</span>
+      </div>
+      <div class="fcard" onclick="show('💪','Physical Glow Up','Kamu tidak perlu gym mahal. 30 menit jalan kaki setiap hari sudah cukup. Tidur 7-8 jam dan minum air yang cukup. Basics ini powerful untuk mental clarity.','body routine')">
+        <div class="fcard-icon">💪</div>
+        <div class="fcard-title">Physical Glow Up</div>
+        <div class="fcard-body">tubuh dan pikiran saling connect.</div>
+        <span class="fcard-pill">explore →</span>
+      </div>
+      <div class="fcard" onclick="show('📚','Skill Stack','Pilih 1 skill yang mau kamu kuasai per bulan. Fokus penuh. Dokumentasi progress-mu. Skill nyata memberi kepercayaan diri yang nyata.','keep learning')">
+        <div class="fcard-icon">📚</div>
+        <div class="fcard-title">Skill Stack</div>
+        <div class="fcard-body">satu skill per bulan. kuasai. ulangi.</div>
+        <span class="fcard-pill">explore →</span>
+      </div>
+      <div class="fcard" onclick="show('🎯','Goal Architecture','Pecah tujuan besar jadi weekly targets. Setiap Minggu malam, review apa yang berjalan dan apa yang perlu diubah. Progress kecil = bukti kamu bisa.','build your system')">
+        <div class="fcard-icon">🎯</div>
+        <div class="fcard-title">Goal Architecture</div>
+        <div class="fcard-body">sistem kecil yang dijalankan setiap hari.</div>
+        <span class="fcard-pill">explore →</span>
+      </div>
+    </div>
+
+    <div class="note note-dark">
+      <div class="note-title">notes to self</div>
+      <div class="note-row"><div class="dot-y"></div><span style="color:#bbb;">confidence yang tumbuh pelan-pelan</span></div>
+      <div class="note-row"><div class="dot-y"></div><span style="color:#bbb;">berani mengambil ruang</span></div>
+      <div class="note-row"><div class="dot-y"></div><span style="color:#bbb;">plans turning into memories</span></div>
+      <div class="note-row"><div class="dot-y"></div><span style="color:#bbb;">showing up for myself</span></div>
+      <div class="note-row"><div class="dot-y"></div><span style="color:#bbb;">living what feels like me</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVE -->
+<section id="serve" class="sec-full sec-lime" style="padding:64px 24px;">
+  <div class="sec-inner">
+    <p class="tag">langkah 04</p>
+    <h2 class="sec-title">practice the <em>serve</em></h2>
+    <p class="sec-body">masuk ruangan seperti kamu belong di sana. klik setiap langkah.</p>
+
+    <div class="serve-list">
+      <div class="serve-item" onclick="show('🚶','Walk With Purpose','Postur tubuh yang baik bukan soal kesombongan — itu self-respect. Angkat kepala, tarik bahu ke belakang, jalan dengan tujuan. Orang merespons caramu hadir.','posture check')">
+        <div class="serve-num">01</div>
+        <div>
+          <div class="serve-title">Walk With Purpose</div>
+          <div class="serve-body">masuk ruangan seperti kamu punya tempat di sana.</div>
+        </div>
+      </div>
+      <div class="serve-item" onclick="show('🗣️','Speak First','Kebiasaan berbicara duluan membangun kepercayaan diri lebih cepat dari teknik apapun. Mulai kecil: sapa barista-mu. Tanya pertanyaan di meeting. Suaramu layak didengar.','speak up')">
+        <div class="serve-num">02</div>
+        <div>
+          <div class="serve-title">Speak First, Doubt Later</div>
+          <div class="serve-body">suaramu layak didengar. mulai bicara lebih percaya diri.</div>
+        </div>
+      </div>
+      <div class="serve-item" onclick="show('📸','Document Your Journey','Foto, jurnal, screenshot — rekam progressmu. Kamu akan lupa seberapa jauh sudah berjalan. Melihat dirimu 6 bulan lalu adalah motivasi terbaik.','your archive')">
+        <div class="serve-num">03</div>
+        <div>
+          <div class="serve-title">Document the Journey</div>
+          <div class="serve-body">rekam progressmu. kamu perlu bukti sejauh mana kamu berjalan.</div>
+        </div>
+      </div>
+      <div class="serve-item" onclick="show('✨','Dress Like Your Best Self','Kamu tidak perlu mahal. Tapi kenakan sesuatu yang bikin kamu merasa kuat setiap hari. Pakaian adalah komunikasi non-verbal. Fake it sampai jadi familiar.','style up')">
+        <div class="serve-num">04</div>
+        <div>
+          <div class="serve-title">Dress Like Your Best Self</div>
+          <div class="serve-body">kenakan apa yang bikin kamu merasa powerful.</div>
+        </div>
+      </div>
+      <div class="serve-item" onclick="show('🌙','Protect Your Energy','Bilang tidak adalah bentuk self-care. Kamu tidak harus ada untuk semua orang. Guard waktu dan energimu seperti aset paling berharga yang kamu punya.','set boundaries')">
+        <div class="serve-num">05</div>
+        <div>
+          <div class="serve-title">Protect Your Energy</div>
+          <div class="serve-body">no adalah kalimat lengkap. belajar set boundaries tanpa guilt.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONGRATS -->
+<section id="congrats">
+  <div class="c-title">congrats,<br>now go<br>start.</div>
+  <p class="c-sub">kamu sudah punya semua yang kamu butuhkan. satu langkah kecil hari ini lebih berarti dari rencana sempurna yang tidak pernah dimulai.</p>
+  <a href="#hero" class="c-btn">mulai dari awal ↑</a>
+</section>
+
+<script>
+function show(em, ttl, txt, pill) {
+  document.getElementById('mEm').textContent = em;
+  document.getElementById('mTtl').textContent = ttl;
+  document.getElementById('mTxt').textContent = txt;
+  document.getElementById('mPill').textContent = pill;
+  document.getElementById('overlay').classList.add('open');
+}
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('overlay')) {
+    document.getElementById('overlay').classList.remove('open');
+  }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') document.getElementById('overlay').classList.remove('open');
+});
+</script>
+</body>
+</html>
